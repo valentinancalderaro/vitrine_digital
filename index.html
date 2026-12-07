@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabores da Marta | Doces & Salgados Artesanais</title>
+  <meta name="description" content="Doces e salgados artesanais sob encomenda para festas e eventos.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-marta">
+      <div class="container">
+        <a class="navbar-brand marca" href="#inicio">🧁 Sabores da Marta</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cardapio">Cardápio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kits">Kits Festa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#calculadora">Calculadora</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            <li class="nav-item ms-lg-2">
+              <button id="btnTema" class="btn btn-sm btn-outline-light" aria-label="Alternar tema">🌙</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero text-center">
+      <div class="container">
+        <h1>O sabor caseiro que transforma a sua festa</h1>
+        <p class="lead">Doces e salgados artesanais, feitos sob encomenda com muito carinho.</p>
+        <a href="#cardapio" class="btn btn-dourado btn-lg">Ver Cardápio</a>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section id="cardapio" class="py-5">
+      <div class="container">
+        <h2 class="titulo-secao text-center">Nosso Cardápio</h2>
+
+        <div class="text-center mb-4" role="group" aria-label="Filtro de categorias">
+          <button class="btn btn-filtro active" data-filtro="todos">Todos</button>
+          <button class="btn btn-filtro" data-filtro="doces">Doces</button>
+          <button class="btn btn-filtro" data-filtro="salgados">Salgados</button>
+          <button class="btn btn-filtro" data-filtro="kits">Kits Festa</button>
+        </div>
+
+        <div class="row g-4">
+          <!-- Produtos + pedido -->
+          <div class="col-lg-8">
+            <div id="listaProdutos" class="grade-produtos"></div>
+          </div>
+
+          <!-- Resumo do pedido -->
+          <aside class="col-lg-4">
+            <div class="resumo card p-3" id="pedido">
+              <h3 class="h5">🛒 Seu pedido</h3>
+              <ul id="itensPedido" class="list-unstyled mb-2"></ul>
+              <p id="pedidoVazio" class="text-muted">Nenhum item adicionado ainda.</p>
+              <p class="fw-bold fs-5">Total: <span id="totalPedido">R$ 0,00</span></p>
+              <button id="btnEnviar" class="btn btn-whats w-100" disabled>Enviar pedido pelo WhatsApp</button>
+              <button id="btnLimpar" class="btn btn-link btn-sm mt-1">Limpar pedido</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- KITS (destaque textual; os cards estão no cardápio) -->
+    <section id="kits" class="py-5 faixa">
+      <div class="container text-center">
+        <h2 class="titulo-secao">Kits Festa</h2>
+        <p>Combos prontos para aniversários e eventos. Escolha a categoria <strong>Kits Festa</strong> no cardápio acima!</p>
+      </div>
+    </section>
+
+    <!-- CALCULADORA (desafio extra) -->
+    <section id="calculadora" class="py-5">
+      <div class="container" style="max-width:600px">
+        <h2 class="titulo-secao text-center">Calculadora de Festa 🎉</h2>
+        <div class="card p-4">
+          <label for="convidados" class="form-label">Quantos convidados?</label>
+          <input type="number" id="convidados" class="form-control mb-3" min="1" placeholder="Ex.: 30">
+          <button id="btnCalcular" class="btn btn-dourado">Calcular</button>
+          <p id="resultadoCalc" class="mt-3 mb-0 fw-bold" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer id="contato" class="rodape py-4">
+    <div class="container">
+      <div class="row text-center text-md-start g-3">
+        <article class="col-md-4">
+          <h3 class="h6">Horário de atendimento</h3>
+          <p class="mb-0">Seg a Sáb, 8h às 18h</p>
+        </article>
+        <article class="col-md-4">
+          <h3 class="h6">Região de entrega</h3>
+          <p class="mb-0">Taubaté e cidades vizinhas</p>
+        </article>
+        <article class="col-md-4">
+          <h3 class="h6">Redes sociais</h3>
+          <a href="https://instagram.com/" target="_blank" rel="noopener">📷 @saboresdamarta</a>
+        </article>
+      </div>
+      <p class="text-center small mt-3 mb-0">© 2026 Sabores da Marta. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a id="whatsFlutuante" href="https://wa.me/5512999999999" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
